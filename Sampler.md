@@ -10,16 +10,6 @@ public class Sampler: Node
 
 `Node`
 
-## Nested Type Aliases
-
-### `FileWithSampleDescriptor`
-
-A type to hold file with its sample descriptor
-
-``` swift
-public typealias FileWithSampleDescriptor = (sampleDescriptor: SampleDescriptor, file: AVAudioFile)
-```
-
 ## Initializers
 
 ### `init()`
@@ -30,55 +20,11 @@ Initialize without any descriptors
 public init() 
 ```
 
-### `init(sampleDescriptor:file:)`
-
-Initialize this sampler node for one file. There are many parameters, change them after initialization
-
-``` swift
-public convenience init(sampleDescriptor: SampleDescriptor, file: AVAudioFile) 
-```
-
-#### Parameters
-
-  - sampleDescriptor: File describing how the audio file should be used
-  - file: Audio file to use for sample
-
-### `init(filesWithSampleDescriptors:)`
-
-Initialize this sampler node with many files. There are many parameters, change them after initialization
-
-``` swift
-public convenience init(filesWithSampleDescriptors: [FileWithSampleDescriptor]) 
-```
-
-#### Parameters
-
-  - filesWSampleDescriptors: An array of sample descriptors and files
-
 ### `init(sfzURL:)`
 
-Initialize this sampler node with an SFZ style file. There are many parameters, change them after initialization
-
 ``` swift
-public convenience init(sfzURL: URL) 
+public init(sfzURL: URL) 
 ```
-
-#### Parameters
-
-  - sfzURL: URL of the SFZ sound font file
-
-### `init(sfzPath:sfzFileName:)`
-
-Initialize this sampler node with SFZ path and file name. There are many parameters, change them after initialization
-
-``` swift
-public convenience init(sfzPath: String, sfzFileName: String) 
-```
-
-#### Parameters
-
-  - sfzPath: Path to SFZ file
-  - sfzFileName: Name of SFZ file
 
 ## Properties
 
@@ -598,113 +544,21 @@ filterEnvelopeVelocityScaling (fraction 0.0 to 1.0)
 
 ### `loadSFZ(url:)`
 
-Load an SFZ at the given location
-
 ``` swift
 public func loadSFZ(url: URL) 
 ```
 
-Parameters:
-
-  - url: File url to the SFZ file
-
-### `loadAudioFile(file:rootNote:noteFrequency:loKey:hiKey:loVelocity:hiVelocity:startPoint:endPoint:loopEnabled:loopStartPoint:loopEndPoint:)`
+### `load(avAudioFile:)`
 
 ``` swift
-public func loadAudioFile(file: AVAudioFile, rootNote: UInt8 = 48, noteFrequency: Float = 440,
-                              loKey: UInt8 = 0, hiKey: UInt8 = 127, loVelocity: UInt8 = 0, hiVelocity: UInt8 = 127,
-                              startPoint: Float = 0, endPoint: Float? = nil,
-                              loopEnabled: Bool = false, loopStartPoint: Float = 0, loopEndPoint: Float? = nil) 
+public func load(avAudioFile: AVAudioFile) 
 ```
 
-### `stopAllVoices()`
-
-Stop all voices
+### `update(data:)`
 
 ``` swift
-public func stopAllVoices() 
+public func update(data: SamplerData) 
 ```
-
-### `restartVoices()`
-
-Restart voices
-
-``` swift
-public func restartVoices() 
-```
-
-### `loadRawSampleData(from:)`
-
-Load data from sample descriptor
-
-``` swift
-public func loadRawSampleData(from sampleDataDescriptor: SampleDataDescriptor) 
-```
-
-#### Parameters
-
-  - sampleDataDescriptor: Sample descriptor information
-
-### `loadCompressedSampleFile(from:)`
-
-Load data from compressed file
-
-``` swift
-public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescriptor) 
-```
-
-#### Parameters
-
-  - sampleFileDescriptor: Sample descriptor information
-
-### `unloadAllSamples()`
-
-Unload all the samples from memory
-
-``` swift
-public func unloadAllSamples() 
-```
-
-### `setNoteFrequency(noteNumber:frequency:)`
-
-Assign a note number to a particular frequency
-
-``` swift
-public func setNoteFrequency(noteNumber: MIDINoteNumber, frequency: AUValue) 
-```
-
-#### Parameters
-
-  - noteNumber: MIDI Note number
-  - frequency: Frequency in Hertz
-
-### `buildSimpleKeyMap()`
-
-Create a simple key map
-
-``` swift
-public func buildSimpleKeyMap() 
-```
-
-### `buildKeyMap()`
-
-Build key map
-
-``` swift
-public func buildKeyMap() 
-```
-
-### `setLoop(thruRelease:)`
-
-Set Loop
-
-``` swift
-public func setLoop(thruRelease: Bool) 
-```
-
-#### Parameters
-
-  - thruRelease: Wether or not to loop before or after the release
 
 ### `play(noteNumber:velocity:channel:)`
 
@@ -734,17 +588,13 @@ public func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0)
 
   - noteNumber: MIDI Note number
 
-### `silence(noteNumber:)`
+### `silence()`
 
-Stop and immediately silence a note
+Silence all notes immediately.
 
 ``` swift
-public func silence(noteNumber: MIDINoteNumber) 
+public func silence() 
 ```
-
-#### Parameters
-
-  - noteNumber: MIDI note number
 
 ### `sustainPedal(pedalDown:)`
 
@@ -756,4 +606,4 @@ public func sustainPedal(pedalDown: Bool)
 
 #### Parameters
 
-  - pedalDown: Wether the pedal is down (activated)
+  - pedalDown: Whether the pedal is down (activated)

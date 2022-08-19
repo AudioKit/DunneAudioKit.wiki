@@ -13,3 +13,4 @@
     Synth
   - [TransientShaper](./TransientShaper):
     Transient shaper
+  - [SamplerData](./SamplerData)
